@@ -1,0 +1,24 @@
+name: ACE candidate tests
+
+on:
+  pull_request:
+    paths:
+      - 'src/ace.js'
+      - 'test/ace.test.js'
+      - '.github/workflows/ace-tests.yml'
+  push:
+    branches:
+      - 'candidate/adaptive-command-nine-build-20261206'
+
+permissions:
+  contents: read
+
+jobs:
+  ace-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test test/ace.test.js
